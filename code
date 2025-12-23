@@ -1,0 +1,29 @@
+students = [
+    {"name": "peter", "age": 20, "task_completed": False, "has_access": False},
+    {"name": "hayden", "age": 26, "task_completed": True, "has_access": False},
+    {"name": "sara", "age": 17, "task_completed": False, "has_access": False},
+    {"name": "john", "age": 23, "task_completed": True, "has_access": False},
+    {"name": "sam", "age": 16, "task_completed": False, "has_access": False},
+]
+
+reminder_list = []
+access_granted_count = 0
+access_denied_count = 0
+
+for student in students:
+    # Reminder list rule
+    if not student["task_completed"]:
+        reminder_list.append(student["name"])
+
+    # Access rules
+    if student["age"] >= 18 and student["task_completed"]:
+        student["has_access"] = True
+        access_granted_count += 1
+    else:
+        student["has_access"] = False
+        access_denied_count += 1
+
+# Final summary
+print("Students who need reminders:", reminder_list)
+print("Total students with access:", access_granted_count)
+print("Total students without access:", access_denied_count)
